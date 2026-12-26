@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fafafa">
+  <title>404 — Página não encontrada · WinDiag</title>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-page="404">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="WinDiag — início" data-i18n-aria-label="brand.aria">
+        <img class="brand-logo" src="/assets/logo.png" alt="Logo do WinDiag" width="28" height="28">
+        <span class="brand-name">WinDiag</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="control-btn lang-btn" id="lang-toggle" aria-label="Switch language to English">
+          <span class="lang-code" id="lang-label">EN</span>
+        </button>
+        <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Alternar para tema escuro" aria-pressed="false">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="notfound-main">
+    <div class="container">
+      <div class="notfound-card">
+        <p class="notfound-code mono">HTTP 404</p>
+        <h1 data-i18n="notfound.title">Página não encontrada</h1>
+        <p data-i18n="notfound.body">O endereço solicitado não existe ou foi movido. Volte para a página inicial do WinDiag.</p>
+        <a class="btn btn-primary" href="/" data-i18n="notfound.cta">Voltar ao início</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 WinDiag</p>
+      <div class="footer-links">
+        <a href="https://github.com/dougllascda/WinDiag" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
