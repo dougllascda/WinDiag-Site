@@ -12,4 +12,4 @@ Site institucional estático (HTML5 + CSS3 + JS puro, zero build, CSP estrita) d
 
 1. No projeto do Cloudflare Pages, abra **Custom domains** -> **Set up a custom domain** e informe `seudominio.com.br` (e `www.seudominio.com.br`, se desejar).
 2. Aponte os registros DNS (CNAME) indicados pelo Cloudflare no seu provedor DNS / Registro.br e aguarde a emissão automática do SSL/TLS.
-3. Antes de publicar, substitua o placeholder `contato@seudominio.com.br` em `index.html` pelo seu e-mail comercial real.
+3. Contato comercial configurado em `index.html`: `dougllasdca@gmail.com`.
