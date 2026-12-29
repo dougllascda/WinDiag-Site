@@ -8,6 +8,20 @@
   <meta name="description" content="Diagnóstico explicado para estações Windows e observabilidade multi-unidade baseada em evidência. Offline no Free, auditável e sem controle remoto invasivo no Business.">
   <meta name="theme-color" content="#fafafa">
   <title>WinDiag — Diagnóstico Windows e gestão de frota por evidência</title>
+  <link rel="canonical" href="https://windiag.dougllascda.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WinDiag">
+  <meta property="og:title" content="WinDiag — Diagnóstico Windows e gestão de frota por evidência">
+  <meta property="og:description" content="Diagnóstico explicado para estações Windows e observabilidade multi-unidade baseada em evidência. Offline no Free, auditável e sem controle remoto invasivo no Business.">
+  <meta property="og:url" content="https://windiag.dougllascda.workers.dev/">
+  <meta property="og:image" content="https://windiag.dougllascda.workers.dev/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WinDiag — Diagnóstico Windows e gestão de frota por evidência">
+  <meta name="twitter:description" content="Diagnóstico explicado para estações Windows e observabilidade multi-unidade baseada em evidência. Offline no Free, auditável e sem controle remoto invasivo no Business.">
+  <meta name="twitter:image" content="https://windiag.dougllascda.workers.dev/assets/og-card.png">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -275,6 +289,14 @@
                 <p data-i18n="biz.p5Body">Relatórios gerenciais prontos para diretoria, auditoria ou decisão de troca de parque, com indicador, base (numerador/denominador) e período selecionado.</p>
               </div>
             </div>
+
+            <div class="pillar-row">
+              <span class="pillar-num mono">06</span>
+              <div>
+                <h3 data-i18n="biz.p6Title">Implantação flexível (com ou sem Docker)</h3>
+                <p data-i18n="biz.p6Body">Suba no seu ambiente com o Kit-Servidor sem Docker ou via Docker Compose + PostgreSQL. Nas estações, escolha entre o Kit-Coletor de 2 cliques ou deploy remoto em lote na LAN (WinRM/GPO).</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -417,7 +439,7 @@
 
           <details class="faq-item">
             <summary data-i18n="faq.q5">Como é feito o deploy do WinDiag Business?</summary>
-            <p data-i18n="faq.a5">O WinDiag Business pode ser implantado em infraestrutura própria (self-hosted), sob controle da sua TI. Para publicação externa segura sem expor portas na borda, o fluxo suporta túnel HTTPS (como Cloudflare Tunnel) e domínio próprio personalizado.</p>
+            <p data-i18n="faq.a5">O WinDiag Business é implantado em infraestrutura própria (self-hosted), com Kit-Servidor Windows sem Docker ou via Docker Compose + PostgreSQL. Nas estações, o coletor pode ser instalado pelo Kit-Coletor de 2 cliques ou em lote na LAN (WinRM/GPO). Para acesso externo seguro sem abrir portas na borda, o fluxo suporta Cloudflare Tunnel e domínio próprio.</p>
           </details>
         </div>
       </div>
@@ -431,7 +453,7 @@
           <p class="section-desc" data-i18n="contact.subtitle">Comece hoje com o WinDiag Free ou abra uma solicitação de piloto e demonstração técnica do WinDiag Business para a sua operação.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="https://github.com/dougllascda/WinDiag/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="contact.ctaIssue">Solicitar piloto / demo</a>
+          <a class="btn btn-primary" href="https://github.com/dougllascda/WinDiag/issues/new?title=%5BPiloto%20Business%5D%20Solicita%C3%A7%C3%A3o%20de%20piloto%20%2F%20demo&amp;body=%23%23%23%20Dados%20para%20piloto%20%2F%20demo%20%E2%80%94%20WinDiag%20Business%0A%0A-%20%2A%2AEmpresa%20%2F%20Organiza%C3%A7%C3%A3o%3A%2A%2A%20%0A-%20%2A%2AN%C2%BA%20de%20unidades%20%2F%20filiais%3A%2A%2A%20%0A-%20%2A%2AN%C2%BA%20estimado%20de%20esta%C3%A7%C3%B5es%20Windows%3A%2A%2A%20%0A-%20%2A%2AAmbiente%20de%20rede%3A%2A%2A%20%28Active%20Directory%20%2F%20Workgroup%20%2F%20h%C3%ADbrido%29%0A-%20%2A%2AInfraestrutura%20preferida%3A%2A%2A%20%28Kit-Servidor%20sem%20Docker%20%2F%20Docker%20Compose%20%2B%20PostgreSQL%20%2F%20ainda%20avaliando%29%0A-%20%2A%2AContato%20%2F%20observa%C3%A7%C3%B5es%3A%2A%2A%20%0A" target="_blank" rel="noopener noreferrer" data-i18n="contact.ctaIssue">Solicitar piloto / demo</a>
           <div class="cta-email-row">
             <a class="btn btn-secondary mono" href="mailto:dougllasdca@gmail.com">dougllasdca@gmail.com</a>
             <button type="button" class="btn btn-secondary btn-sm copy-email-btn" id="copy-email-btn" data-email="dougllasdca@gmail.com" data-i18n="contact.copyEmail">Copiar e-mail</button>
