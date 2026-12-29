@@ -143,6 +143,8 @@
       "contact.title": "Pronto para avaliar o WinDiag no seu ambiente?",
       "contact.subtitle": "Comece hoje com o WinDiag Free ou abra uma solicitação de piloto e demonstração técnica do WinDiag Business para a sua operação.",
       "contact.ctaIssue": "Solicitar piloto / demo",
+      "contact.copyEmail": "Copiar e-mail",
+      "contact.copied": "✓ Copiado",
       "footer.copy": "© 2026 WinDiag",
       "footer.security": "Segurança & LGPD",
       "notfound.title": "Página não encontrada",
@@ -287,6 +289,8 @@
       "contact.title": "Ready to evaluate WinDiag in your environment?",
       "contact.subtitle": "Start today with WinDiag Free, or open a request for a technical pilot and walkthrough of WinDiag Business for your fleet.",
       "contact.ctaIssue": "Request pilot / demo",
+      "contact.copyEmail": "Copy email",
+      "contact.copied": "✓ Copied",
       "footer.copy": "© 2026 WinDiag",
       "footer.security": "Security & LGPD",
       "notfound.title": "Page not found",
@@ -322,6 +326,43 @@
     return dict[key] || TRANSLATIONS["pt-BR"][key] || "";
   }
 
+  var PREVIEW_ASSETS = {
+    overviewLight: "assets/business-overview-light.webp",
+    overviewDark: "assets/business-overview-dark.webp",
+    incidentsLight: "assets/business-incidents-light.webp"
+  };
+
+  var preloadedAssets = {};
+
+  function preloadAsset(src) {
+    if (!src || preloadedAssets[src]) {
+      return;
+    }
+    preloadedAssets[src] = true;
+    var loader = new Image();
+    loader.decoding = "async";
+    loader.src = src;
+  }
+
+  function swapPreviewSrc(img, nextSrc) {
+    if (!img || img.getAttribute("src") === nextSrc) {
+      return;
+    }
+    img.classList.add("is-switching");
+    window.setTimeout(function () {
+      img.src = nextSrc;
+      var done = function () {
+        img.classList.remove("is-switching");
+      };
+      if (img.complete) {
+        done();
+      } else {
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", done, { once: true });
+      }
+    }, 90);
+  }
+
   function updateShowcase() {
     var img = document.getElementById("preview-image");
     var url = document.getElementById("preview-url");
@@ -333,9 +374,10 @@
     }
 
     if (state.tab === "overview") {
-      img.src = state.theme === "dark"
-        ? "assets/business-overview-dark.png"
-        : "assets/business-overview-light.png";
+      var nextOverview = state.theme === "dark"
+        ? PREVIEW_ASSETS.overviewDark
+        : PREVIEW_ASSETS.overviewLight;
+      swapPreviewSrc(img, nextOverview);
       img.alt = t("preview.altOverview");
       if (url) {
         url.textContent = state.lang === "en"
@@ -352,7 +394,7 @@
         panel.setAttribute("aria-labelledby", "tab-overview");
       }
     } else {
-      img.src = "assets/business-incidents-light.png";
+      swapPreviewSrc(img, PREVIEW_ASSETS.incidentsLight);
       img.alt = t("preview.altIncidents");
       if (url) {
         url.textContent = state.lang === "en"
@@ -443,6 +485,11 @@
       }
     }
 
+    var copyBtn = document.getElementById("copy-email-btn");
+    if (copyBtn) {
+      copyBtn.classList.remove("is-copied");
+    }
+
     applyTheme(state.theme);
   }
 
@@ -468,6 +515,11 @@
 
     var themeToggle = document.getElementById("theme-toggle");
     if (themeToggle) {
+      var preloadAltTheme = function () {
+        preloadAsset(state.theme === "dark" ? PREVIEW_ASSETS.overviewLight : PREVIEW_ASSETS.overviewDark);
+      };
+      themeToggle.addEventListener("pointerenter", preloadAltTheme);
+      themeToggle.addEventListener("focus", preloadAltTheme);
       themeToggle.addEventListener("click", function () {
         applyTheme(state.theme === "dark" ? "light" : "dark");
       });
@@ -482,6 +534,22 @@
 
     var tabButtons = document.querySelectorAll("[data-tab]");
     for (var i = 0; i < tabButtons.length; i++) {
+      tabButtons[i].addEventListener("pointerenter", function (ev) {
+        var target = ev.currentTarget.getAttribute("data-tab");
+        if (target === "incidents") {
+          preloadAsset(PREVIEW_ASSETS.incidentsLight);
+        } else {
+          preloadAsset(state.theme === "dark" ? PREVIEW_ASSETS.overviewDark : PREVIEW_ASSETS.overviewLight);
+        }
+      });
+      tabButtons[i].addEventListener("focus", function (ev) {
+        var target = ev.currentTarget.getAttribute("data-tab");
+        if (target === "incidents") {
+          preloadAsset(PREVIEW_ASSETS.incidentsLight);
+        } else {
+          preloadAsset(state.theme === "dark" ? PREVIEW_ASSETS.overviewDark : PREVIEW_ASSETS.overviewLight);
+        }
+      });
       tabButtons[i].addEventListener("click", function (ev) {
         var target = ev.currentTarget.getAttribute("data-tab");
         setTab(target);
@@ -495,6 +563,33 @@
           if (nextBtn) {
             nextBtn.focus();
           }
+        }
+      });
+    }
+
+    var copyEmailBtn = document.getElementById("copy-email-btn");
+    if (copyEmailBtn) {
+      var copyTimer = null;
+      copyEmailBtn.addEventListener("click", function () {
+        var email = copyEmailBtn.getAttribute("data-email") || "dougllasdca@gmail.com";
+        var showCopied = function () {
+          if (copyTimer) {
+            window.clearTimeout(copyTimer);
+          }
+          copyEmailBtn.classList.add("is-copied");
+          copyEmailBtn.textContent = t("contact.copied");
+          copyTimer = window.setTimeout(function () {
+            copyEmailBtn.classList.remove("is-copied");
+            copyEmailBtn.textContent = t("contact.copyEmail");
+            copyTimer = null;
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(showCopied).catch(function () {
+            fallbackCopyEmail(email, showCopied);
+          });
+        } else {
+          fallbackCopyEmail(email, showCopied);
         }
       });
     }
@@ -533,6 +628,23 @@
         }
       });
     }
+  }
+
+  function fallbackCopyEmail(text, onSuccess) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.className = "sr-copy-buffer";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (document.execCommand("copy") && typeof onSuccess === "function") {
+        onSuccess();
+      }
+    } catch (_) {
+      /* Ignore clipboard denial in restricted environments */
+    }
+    ta.remove();
   }
 
   function menuBtnLabel(btn, isOpen, openText, closedText) {

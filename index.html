@@ -145,11 +145,11 @@
             <img
               id="preview-image"
               class="preview-img"
-              src="assets/business-overview-light.png"
+              src="assets/business-overview-light.webp"
               alt="Painel WinDiag Business — Visão Geral com cobertura por unidade, evolução de RAM disponível e alertas prioritários."
               width="1024"
               height="704"
-              loading="eager"
+              loading="lazy"
               decoding="async"
             >
           </div>
@@ -432,7 +432,10 @@
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://github.com/dougllascda/WinDiag/issues/new" target="_blank" rel="noopener noreferrer" data-i18n="contact.ctaIssue">Solicitar piloto / demo</a>
-          <a class="btn btn-secondary mono" href="mailto:dougllasdca@gmail.com">dougllasdca@gmail.com</a>
+          <div class="cta-email-row">
+            <a class="btn btn-secondary mono" href="mailto:dougllasdca@gmail.com">dougllasdca@gmail.com</a>
+            <button type="button" class="btn btn-secondary btn-sm copy-email-btn" id="copy-email-btn" data-email="dougllasdca@gmail.com" data-i18n="contact.copyEmail">Copiar e-mail</button>
+          </div>
         </div>
       </div>
     </section>
